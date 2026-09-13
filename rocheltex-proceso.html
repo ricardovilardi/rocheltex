@@ -6,18 +6,56 @@
 <title>Proceso — Rocheltex</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#f7f2e9; --cream-2:#efe8da; --ink:#191510; --ink-soft:#5c564a;
-    --red:#dc0f34; --red-deep:#a80c28; --charcoal:#141210; --line:rgba(25,21,16,0.14); --radius:20px;
+    --cream:#f7f2e9;
+    --cream-2:#efe8da;
+    --ink:#191510;
+    --ink-soft:#5c564a;
+    --red:#dc0f34;
+    --red-deep:#a80c28;
+    --charcoal:#141210;
+    --line:rgba(25,21,16,0.14);
+    --grid-line:rgba(25,21,16,0.06);
+    --radius:0px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{margin:0;background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
-  h1,h2,h3{font-family:'Inter',sans-serif;font-weight:700;line-height:1.1;letter-spacing:-0.02em;margin:0;}
-  .num{font-family:'Special Gothic Condensed One',sans-serif;font-weight:400;}
-  .eyebrow{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--red);}
+  body{
+    margin:0;
+    background-color:var(--cream);
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+    background-size:25% 100%;
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    line-height:1.08;
+    letter-spacing:-0.02em;
+    margin:0;
+  }
+  h1 i, h2 i{
+    font-style:normal;
+    font-weight:700;
+    color:var(--red);
+  }
+  .num, .accent, .stat .num, .sec-num{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:500;
+    letter-spacing:-0.02em;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--red);
+  }
   a{color:inherit;}
   img{display:block;max-width:100%;}
   .wrap{max-width:1180px;margin:0 auto;padding:0 40px;}
@@ -25,120 +63,233 @@
   .reveal.in{opacity:1;transform:translateY(0);}
 
   .btn{
-    font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;text-decoration:none;color:#fff;
-    background:var(--red);padding:15px 28px;border-radius:100px;display:inline-flex;align-items:center;gap:8px;
-    transition:background .2s ease, transform .2s ease;border:none;cursor:pointer;
+    position:relative;
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    font-weight:600;
+    text-decoration:none;
+    color:#fff;
+    background:var(--red);
+    padding:15px 36px 15px 28px;
+    border-radius:var(--radius);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:background .2s ease, transform .2s ease;
+    border:none;
+    cursor:pointer;
+  }
+  .btn::after{
+    content:"";
+    position:absolute;
+    top:9px;right:12px;
+    width:10px;height:10px;
+    border-top:1.5px solid currentColor;
+    border-right:1.5px solid currentColor;
+    opacity:.7;
   }
   .btn:hover{background:var(--red-deep);transform:translateY(-1px);}
-  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.55);color:#fff;}
+  .btn-ghost{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.55);
+    color:#fff;
+  }
   .btn-ghost:hover{background:rgba(255,255,255,0.12);}
   .btn-dark{background:var(--ink);}
   .btn-dark:hover{background:#000;}
 
-  /* NAV (solid, non-video page) */
-  header{position:sticky;top:0;z-index:60;background:var(--cream);border-bottom:1px solid var(--line);padding:20px 0;}
-  .nav-row{max-width:1180px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;}
-  .logo-mark{height:20px;}
+  /* NAV */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:60;
+  }
+  .nav-scrim{
+    position:absolute;
+    inset:0;
+    height:150px;
+    pointer-events:none;
+    -webkit-backdrop-filter:blur(20px);
+    backdrop-filter:blur(20px);
+    background:linear-gradient(to bottom, rgba(247,242,233,0.85) 0%, rgba(247,242,233,0.55) 42%, rgba(247,242,233,0) 100%);
+    -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+    mask-image:linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+  }
+  .nav-row{
+    position:relative;z-index:2;
+    max-width:1180px;margin:0 auto;padding:26px 40px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo-mark{height:22px;filter:none;}
   nav.primary{display:flex;gap:34px;}
-  nav.primary a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;opacity:.85;}
-  nav.primary a.active{opacity:1;color:var(--red);}
+  nav.primary a{
+    color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;
+    opacity:.85;
+  }
   nav.primary a:hover{opacity:1;}
+  nav.primary a.active{opacity:1;color:var(--red);}
   .nav-right{display:flex;align-items:center;gap:20px;}
   .lang{font-size:12.5px;color:var(--ink);display:flex;gap:6px;opacity:.75;}
   .lang b{color:var(--red);font-weight:700;}
-  .burger{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);align-items:center;justify-content:center;cursor:pointer;}
+  .nav-contact-btn{padding:10px 26px 10px 20px;font-size:13px;}
+  .nav-contact-btn::after{top:7px;right:9px;width:8px;height:8px;}
+  .burger{
+    display:none;
+    width:38px;height:38px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:transparent;
+    color:var(--ink);
+    align-items:center;justify-content:center;
+    cursor:pointer;
+  }
   .burger svg{width:16px;height:16px;}
-  .mobile-nav{display:none;position:fixed;inset:0;background:var(--charcoal);z-index:100;padding:26px 22px;flex-direction:column;}
+  .mobile-nav{
+    display:none;
+    position:fixed;inset:0;
+    background:var(--charcoal);
+    z-index:100;
+    padding:26px 22px;
+    flex-direction:column;
+  }
   .mobile-nav.open{display:flex;}
   .mobile-nav .close-row{display:flex;justify-content:flex-end;}
-  .mobile-nav .close-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;}
-  .mobile-nav a{color:#fdfbf6;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;font-size:26px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);}
+  .mobile-nav .close-btn{
+    width:38px;height:38px;border:1px solid rgba(255,255,255,.5);border-radius:50%;
+    background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  }
+  .mobile-nav a{
+    color:#fdfbf6;text-decoration:none;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:26px;
+    padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);
+  }
   .mobile-nav .mob-links{display:flex;flex-direction:column;margin-top:30px;}
-  .mobile-nav .btn{margin-top:30px;align-self:flex-start;}
+  .nav-right .lang{display:none;}
+  .mobile-nav .mob-lang{color:#fdfbf6;opacity:.75;font-size:13px;margin-top:26px;display:flex;gap:6px;}
+  .mobile-nav .mob-lang b{color:var(--red);font-weight:700;}
+  .mobile-nav .btn{margin-top:22px;align-self:flex-start;font-size:14.5px;font-weight:600;}
 
-  /* PAGE HERO */
-  .page-hero{
-    position:relative;
-    padding:110px 0 90px;
-    overflow:hidden;
-  }
-  .page-hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .page-hero::after{content:"";position:absolute;inset:0;background:rgba(20,17,14,0.82);}
-  .page-hero .wrap{position:relative;z-index:2;max-width:760px;}
-  .page-hero .eyebrow{color:#f2b8a8;}
-  .page-hero h1{color:#fdfbf6;font-size:clamp(32px,5vw,52px);margin-top:14px;}
-  .page-hero p{color:#e6e1d6;margin-top:18px;font-size:16.5px;line-height:1.6;max-width:560px;}
+  /* FRAME (boxed content sitting opaque above the ambient grid) */
+  .frame{background:var(--cream);border:1px solid var(--line);padding:64px 56px;}
 
-  /* STEPPER */
-  .stepper-wrap{padding:70px 0 0;}
-  .mini-stepper{
-    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
-    gap:0;max-width:880px;margin:0 auto;
+  /* CLOSING CTA (shared with Home) */
+  .closing{position:relative;padding:150px 0;overflow:hidden;}
+  .closing video,.closing .poster{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   }
-  .mini-stepper .dot{
-    width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
-  }
-  .mini-stepper .seg{flex:1 1 20px;height:2px;background:var(--line);min-width:10px;}
-
-  /* STEP GRID */
-  .steps{padding:56px 0 110px;}
-  .step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
-  .step-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;}
-  .step-icon{
-    width:56px;height:56px;border-radius:50%;background:var(--cream-2);color:var(--red);
-    display:flex;align-items:center;justify-content:center;margin-bottom:20px;
-  }
-  .step-icon svg{width:26px;height:26px;}
-  .step-card .step-num{font-size:20px;color:var(--red);}
-  .step-card h3{margin-top:6px;font-size:18.5px;font-weight:600;letter-spacing:-0.01em;}
-  .step-card p{margin-top:10px;font-size:14px;color:var(--ink-soft);line-height:1.55;}
-
-  /* CLOSING CTA */
-  .closing{position:relative;padding:120px 0;overflow:hidden;text-align:center;}
-  .closing .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
   .closing::after{content:"";position:absolute;inset:0;background:rgba(20,17,14,0.78);}
-  .closing-content{position:relative;z-index:2;}
-  .closing h2{font-size:clamp(30px,4.6vw,48px);color:#fdfbf6;max-width:680px;margin:0 auto;}
-  .closing p{color:#d9d3c5;margin-top:16px;font-size:15.5px;}
-  .closing .btn{margin-top:30px;}
+  .closing-content{position:relative;z-index:2;text-align:center;}
+  .closing h2{font-size:clamp(34px,5.4vw,58px);color:#fdfbf6;max-width:760px;margin:0 auto;}
+  .closing p{color:#d9d3c5;margin-top:18px;font-size:16px;}
+  .closing .hero-cta{justify-content:center;margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;}
 
-  /* FOOTER */
-  footer{padding:70px 0 34px;}
-  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:50px;border-bottom:1px solid var(--line);}
-  .foot-logo img{height:20px;}
+  /* FOOTER (shared with Home) */
+  footer{padding:70px 0 34px;background:var(--cream);}
+  .foot-top{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;
+    padding-bottom:50px;border-bottom:1px solid var(--line);
+  }
+  .foot-logo img{height:20px;filter:none;}
   .foot-tagline{margin-top:18px;font-size:14px;color:var(--ink-soft);max-width:280px;line-height:1.6;}
-  .foot-col h4{font-size:12.5px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-soft);font-weight:600;margin:0 0 16px;}
+  .foot-col h4{
+    font-size:12.5px;text-transform:uppercase;letter-spacing:0.1em;
+    color:var(--ink-soft);font-weight:600;margin:0 0 16px;
+  }
   .foot-col a{display:block;text-decoration:none;font-size:14.5px;margin-bottom:11px;}
-  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:13px;color:var(--ink-soft);flex-wrap:wrap;gap:10px;}
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:26px;font-size:13px;color:var(--ink-soft);flex-wrap:wrap;gap:10px;
+  }
   .foot-legal{display:flex;gap:20px;}
   .foot-legal a{text-decoration:none;color:var(--ink-soft);}
 
+  /* PAGE HERO — full-bleed photo, dark overlay */
+  .page-hero{
+    position:relative;
+    padding:210px 0 100px;
+    overflow:hidden;
+  }
+  .page-hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,17,14,0.55) 0%, rgba(20,17,14,0.72) 100%);}
+  .page-hero .wrap{position:relative;z-index:2;max-width:760px;}
+  .page-hero .eyebrow{color:#f2b8a8;}
+  .page-hero h1{color:#fdfbf6;font-size:clamp(34px,5vw,54px);margin-top:14px;}
+  .page-hero p{color:#e6e1d6;margin-top:18px;font-size:16.5px;line-height:1.6;max-width:560px;}
+
+  /* DATA BAND — single highlighted stat */
+  .data-band{
+    padding:0 0 110px;
+    background-color:var(--cream);
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+    background-size:25% 100%;
+  }
+  .data-band .frame{
+    display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;
+  }
+  .data-band .num{font-size:clamp(44px,6vw,72px);font-weight:400;color:var(--ink);white-space:nowrap;}
+  .data-band p{font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:460px;}
+
+  /* STEP GRID — 7 process phases, connected mesh */
+  .steps{
+    padding:0 0 110px;
+    background-color:var(--cream);
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+    background-size:25% 100%;
+  }
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(30px,4vw,44px);margin-top:14px;}
+  .step-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .step-card{background:var(--cream-2);padding:30px 26px;}
+  .step-card .step-num{font-size:15px;color:var(--red);}
+  .step-card h3{
+    margin-top:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:20px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;
+  }
+  .step-card p{margin-top:10px;font-size:13.5px;color:var(--ink-soft);line-height:1.55;}
+  .step-card.step-cta{
+    background:var(--red);color:#fdfbf6;
+    display:flex;flex-direction:column;justify-content:center;gap:16px;
+  }
+  .step-card.step-cta p{
+    font-family:'JetBrains Mono',monospace;
+    font-size:16px;font-weight:700;letter-spacing:-0.02em;line-height:1.35;color:#fdfbf6;margin:0;
+  }
+  .step-card.step-cta .btn{background:#fdfbf6;color:var(--ink);align-self:flex-start;}
+  .step-card.step-cta .btn:hover{background:#fff;}
+
   @media (max-width:880px){
+    .wrap{padding:0 22px;}
+    .nav-row{padding:22px;gap:14px;}
+    .logo-mark{height:19px;}
     nav.primary{display:none;}
     .burger{display:flex;}
-    .wrap{padding:0 22px;}
-    .nav-row{padding:0 22px;}
-    .step-grid{grid-template-columns:1fr;}
-    .mini-stepper .seg{display:none;}
     .foot-top{grid-template-columns:1fr;gap:30px;}
+    .frame{padding:40px 24px;}
+    .page-hero{padding:170px 0 80px;}
+    .data-band .frame{grid-template-columns:1fr;gap:20px;}
+    .step-grid{grid-template-columns:1fr;}
   }
 </style>
 </head>
 <body>
 
 <header>
+  <div class="nav-scrim"></div>
   <div class="nav-row">
     <a href="index.html"><img src="rocheltex-logo.svg" alt="Rocheltex" class="logo-mark"></a>
     <nav class="primary">
       <a href="rocheltex-proceso.html" class="active">Proceso</a>
-      <a href="index.html#pilares">Productos</a>
+      <a href="index.html#productos">Productos</a>
       <a href="index.html#calidad">Calidad</a>
-      <a href="index.html#nosotros">Nosotros</a>
+      <a href="rocheltex-nosotros.html">Nosotros</a>
     </nav>
     <div class="nav-right">
       <div class="lang"><b>ES</b> / EN</div>
-      <a class="btn" href="rocheltex-contacto.html" style="padding:10px 20px;font-size:13px;">Contacto</a>
+      <a class="btn btn-dark nav-contact-btn" href="rocheltex-contacto.html">Contacto</a>
       <button class="burger" id="burgerBtn" aria-label="Abrir menú">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -154,10 +305,11 @@
   </div>
   <div class="mob-links">
     <a href="rocheltex-proceso.html">Proceso</a>
-    <a href="index.html#pilares">Productos</a>
+    <a href="index.html#productos">Productos</a>
     <a href="index.html#calidad">Calidad</a>
-    <a href="index.html#nosotros">Nosotros</a>
+    <a href="rocheltex-nosotros.html">Nosotros</a>
   </div>
+  <div class="mob-lang"><b>ES</b> / EN</div>
   <a class="btn" href="rocheltex-contacto.html">Contacto</a>
 </div>
 
@@ -165,149 +317,80 @@
   <img class="poster" src="hero-poster.jpg" alt="">
   <div class="wrap">
     <div class="eyebrow">Proceso</div>
-    <h1>De residuo textil a lámina de composite termoestable.</h1>
-    <p>Nueve fases controladas transforman el residuo textil recuperado en un material compuesto termoestable de alto rendimiento, listo para aplicaciones industriales exigentes.</p>
+    <h1>Nuestro proceso</h1>
+    <p>De la materia prima textil a la fibra regenerada, en siete fases controladas y trazables.</p>
   </div>
 </section>
 
-<section class="stepper-wrap">
+<section class="data-band">
   <div class="wrap">
-    <div class="mini-stepper reveal">
-      <span class="dot num">01</span><span class="seg"></span>
-      <span class="dot num">02</span><span class="seg"></span>
-      <span class="dot num">03</span><span class="seg"></span>
-      <span class="dot num">04</span><span class="seg"></span>
-      <span class="dot num">05</span><span class="seg"></span>
-      <span class="dot num">06</span><span class="seg"></span>
-      <span class="dot num">07</span><span class="seg"></span>
-      <span class="dot num">08</span><span class="seg"></span>
-      <span class="dot num">09</span>
+    <div class="frame reveal">
+      <div class="num">+4M kg</div>
+      <p>Recogemos nosotros mismos la materia prima con flota propia y garantizamos suministro constante a nuestros clientes.</p>
     </div>
   </div>
 </section>
 
 <section class="steps">
   <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Fases del proceso</div>
+      <h2>De residuo textil a producto acabado.</h2>
+    </div>
     <div class="step-grid reveal">
-
       <div class="step-card">
-        <div class="step-icon">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 5v14"/><path d="M10 13l6 6 6-6"/><path d="M6 21v4a2 2 0 002 2h16a2 2 0 002-2v-4"/>
-          </svg>
-        </div>
         <div class="step-num num">01</div>
-        <h3>Recepción del residuo textil</h3>
-        <p>El proceso comienza con la llegada del residuo textil a planta, clasificado y listo para su transformación.</p>
+        <h3>Recepción de materia prima</h3>
+        <p>La materia prima llega a planta a través de nuestra propia flota de transporte, que recoge directamente en origen.</p>
       </div>
-
       <div class="step-card">
-        <div class="step-icon">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <circle cx="16" cy="16" r="7"/>
-            <path d="M16 5v3M16 24v3M27 16h-3M8 16H5M23.5 8.5l-2 2M10.5 21.5l-2 2M23.5 23.5l-2-2M10.5 10.5l-2-2"/>
-          </svg>
-        </div>
         <div class="step-num num">02</div>
-        <h3>Garneteado</h3>
-        <p>Máquinas garnett abren y deshilachan el residuo, separando el tejido en fibras individuales.</p>
+        <h3>Selección</h3>
+        <p>Un sistema robotizado clasifica el material antes de su procesado.</p>
       </div>
-
       <div class="step-card">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>
-          </svg>
-        </div>
         <div class="step-num num">03</div>
-        <h3>Borra</h3>
-        <p>El resultado es borra: fibra textil regenerada, materia prima para las siguientes fases del proceso.</p>
+        <h3>Corte</h3>
+        <p>Dos líneas de corte preparan el material para la fase de mezcla.</p>
       </div>
-
       <div class="step-card">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <path d="M4 6v2M7 6v2M10 6v2M13 6v2M16 6v2M19 6v2"/>
-            <path d="M4 11h16M4 15h16M4 19h16"/>
-          </svg>
-        </div>
         <div class="step-num num">04</div>
-        <h3>Cardado</h3>
-        <p>La borra se carda para alinear y homogeneizar las fibras.</p>
+        <h3>Mezcla y tratamiento</h3>
+        <p>En la sala de mezclas se aplican, si el cliente lo requiere, tratamientos antimoho (Afrotin) o ignífugos mediante inyectores, dosificados con precisión. El sobrante se reincorpora a la fibra, sin desperdicio.</p>
       </div>
-
       <div class="step-card">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <rect x="3" y="10" width="18" height="4" rx="2"/>
-            <path d="M6 12h12"/>
-          </svg>
-        </div>
         <div class="step-num num">05</div>
-        <h3>Velo cardado</h3>
-        <p>El cardado produce un velo continuo de fibra, la base para el laminado posterior.</p>
+        <h3>Cardado</h3>
+        <p>Las cardas homogeneizan la fibra y preparan el material para el prensado.</p>
       </div>
-
       <div class="step-card">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.7l4 4a5.5 5.5 0 11-8 0z"/>
-            <rect x="3" y="19" width="18" height="2.4" rx="1.2"/>
-          </svg>
-        </div>
         <div class="step-num num">06</div>
-        <h3>Aplicación de resina epoxi</h3>
-        <p>Se aplica resina epoxi sobre el velo cardado para preparar la consolidación del material.</p>
+        <h3>Prensado</h3>
+        <p>Prensas hidráulicas compactan el producto final en balas para su transporte.</p>
       </div>
-
       <div class="step-card">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-            <polyline points="2 17 12 22 22 17"/>
-            <polyline points="2 12 12 17 22 12"/>
-          </svg>
-        </div>
         <div class="step-num num">07</div>
-        <h3>Laminado del velo cardado</h3>
-        <p>Varias capas de velo impregnado se laminan entre sí para formar el conjunto final.</p>
+        <h3>Producto acabado</h3>
+        <p>La borra resultante queda lista para su distribución a automoción, geotextiles, hilatura y punzonado.</p>
       </div>
-
-      <div class="step-card">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <rect x="4" y="3" width="16" height="3" rx="1"/>
-            <rect x="4" y="18" width="16" height="3" rx="1"/>
-            <path d="M9 9l3 3 3-3M9 15l3-3 3 3"/>
-          </svg>
-        </div>
-        <div class="step-num num">08</div>
-        <h3>Moldeo por compresión</h3>
-        <p>El laminado se conforma bajo presión y temperatura mediante moldeo por compresión.</p>
+      <div class="step-card step-cta">
+        <p>Descubre los distintos tipos de borra que fabricamos</p>
+        <a class="btn" href="index.html#productos">Ver productos</a>
       </div>
-
-      <div class="step-card">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <path d="M3 12h18M8 5v14M14 5v14"/>
-          </svg>
-        </div>
-        <div class="step-num num">09</div>
-        <h3>Lámina de composite termoestable</h3>
-        <p>El resultado es una lámina de material compuesto termoestable, lista para su aplicación industrial.</p>
-      </div>
-
     </div>
   </div>
 </section>
 
 <section class="closing">
-  <img class="poster" src="hero-poster.jpg" alt="">
+  <video autoplay muted loop playsinline poster="hero-poster.jpg">
+    <source src="hero-video.mp4" type="video/mp4">
+  </video>
   <div class="wrap closing-content reveal">
     <h2>¿Quieres más detalle técnico sobre nuestro proceso?</h2>
     <p>Pol. Ind. Serrans II, s/n · 46812 Aielo de Malferit (Valencia)</p>
-    <a class="btn" href="rocheltex-contacto.html">Ir a contacto</a>
+    <div class="hero-cta">
+      <a class="btn" href="rocheltex-contacto.html">Ir a contacto</a>
+    </div>
   </div>
 </section>
 
@@ -321,9 +404,9 @@
       <div class="foot-col">
         <h4>Secciones</h4>
         <a href="rocheltex-proceso.html">Proceso</a>
-        <a href="index.html#pilares">Productos</a>
+        <a href="index.html#productos">Productos</a>
         <a href="index.html#calidad">Calidad</a>
-        <a href="index.html#nosotros">Nosotros</a>
+        <a href="rocheltex-nosotros.html">Nosotros</a>
       </div>
       <div class="foot-col">
         <h4>Certificaciones</h4>
