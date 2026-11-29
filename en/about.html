@@ -263,25 +263,38 @@
   }
   .section-head{max-width:640px;margin-bottom:52px;}
   .section-head h2{font-size:clamp(30px,4vw,44px);margin-top:14px;}
-  .pending-note{
-    margin-top:14px;font-size:13px;color:var(--ink-soft);
-    background:var(--cream-2);border:1px solid var(--line);
-    padding:10px 16px;display:inline-block;
+  .timeline-section .section-head{margin-bottom:40px;}
+  /* Sin JavaScript los hitos se muestran en lista */
+  .tl-rail,.tl-controls{display:none;}
+  .tl-cards{display:grid;gap:18px;}
+  .tl-card{display:grid;grid-template-columns:1.2fr 1fr;background:var(--cream-2);border:1px solid var(--line);}
+  .tl-media{position:relative;margin:0;aspect-ratio:4/3;align-self:center;overflow:hidden;}
+  .tl-media img{display:block;width:100%;height:100%;object-fit:cover;}
+  .tl-badge,.tl-note{position:absolute;margin:0;background:rgba(247,242,233,0.94);color:var(--ink);font-family:'JetBrains Mono',monospace;line-height:1;}
+  .tl-badge{top:14px;left:14px;padding:8px 11px;font-size:12px;font-weight:700;}
+  .tl-note{right:14px;bottom:14px;padding:7px 10px;font-size:11px;}
+  .tl-copy{display:flex;flex-direction:column;justify-content:center;padding:40px 44px;}
+  .tl-year{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--red);}
+  .tl-copy h3{margin-top:12px;font-size:clamp(21px,2.2vw,28px);}
+  .tl-copy p{margin:16px 0 0;font-size:15px;line-height:1.65;color:var(--ink-soft);}
+  .tl.is-ready .tl-rail{display:block;position:relative;margin-bottom:34px;padding-bottom:20px;}
+  .tl-rail::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);}
+  .tl-tabs{display:grid;grid-template-columns:repeat(6,1fr);}
+  .tl-tab{justify-self:center;width:100%;max-width:130px;padding:11px 0;background:none;border:1px solid transparent;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;font-size:15px;cursor:pointer;transition:color .25s,background-color .25s,border-color .25s;}
+  .tl-tab:hover{color:var(--ink);}
+  .tl-tab[aria-selected="true"]{background:var(--cream-2);border-color:var(--line);color:var(--red);font-weight:700;}
+  .tl-tab:focus-visible,.tl-arrow:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+  .tl-marker{position:absolute;z-index:1;bottom:-7.5px;left:calc((var(--i,0) + .5) * 100% / 6);width:14px;height:16px;margin-left:-7px;background:var(--tri) center/contain no-repeat;transition:left .4s cubic-bezier(.22,.8,.24,1);}
+  .tl.is-ready .tl-cards{gap:0;touch-action:pan-y;}
+  .tl.is-ready .tl-card{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s;}
+  .tl.is-ready .tl-card.is-active{visibility:visible;opacity:1;transition:opacity .35s ease;}
+  .tl.is-ready .tl-controls{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;}
+  .tl-arrow{width:46px;height:46px;background:none;border:1px solid var(--line);color:var(--ink);font-size:18px;cursor:pointer;}
+  .tl-arrow:hover:not(:disabled){border-color:var(--red);color:var(--red);}
+  .tl-arrow:disabled{opacity:.35;cursor:default;}
+  @media (prefers-reduced-motion:reduce){
+    .tl-marker,.tl.is-ready .tl-card,.tl.is-ready .tl-card.is-active{transition:none;}
   }
-  .timeline-grid{
-    display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
-    background:var(--line);border:1px solid var(--line);
-  }
-  .timeline-item{background:var(--cream-2);padding:26px 22px;}
-  .timeline-item .year{
-    font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--red);
-  }
-  .timeline-item h4{
-    margin-top:10px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:16px;font-weight:700;letter-spacing:-0.02em;line-height:1.25;
-  }
-  .timeline-item p{margin-top:8px;font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
 
   /* LOGISTICS BAND */
   .logistics-band{
@@ -314,7 +327,12 @@
     .split-hero{padding:170px 0 70px;}
     .split-grid{grid-template-columns:1fr;}
     .split-photo{aspect-ratio:16/10;}
-    .timeline-grid{grid-template-columns:1fr;}
+    .tl-card{grid-template-columns:1fr;align-content:start;}
+    .tl-copy{justify-content:flex-start;padding:26px 22px 30px;}
+    .tl-badge,.tl-note{top:10px;}
+    .tl-badge{left:10px;}
+    .tl-note{right:10px;bottom:auto;}
+    .tl-tab{font-size:13px;}
     .logistics-grid{grid-template-columns:1fr;}
     .logistics-copy{padding:40px 24px;}
     .logistics-photo img,.logistics-photo video{height:220px;min-height:0;}
@@ -421,33 +439,93 @@
     <div class="section-head reveal">
       <div class="eyebrow">Our track record</div>
       <h2>More than 30 years of history.</h2>
-      <div class="pending-note">Structure pending confirmation by Rocheltex of the actual year, title and description of each milestone — the fields below are a reference outline, not publishable data.</div>
     </div>
-    <div class="timeline-grid reveal">
-      <div class="timeline-item">
-        <div class="year">Year</div>
-        <h4>Company founded</h4>
-        <p>Pending confirmation with the client.</p>
+    <div class="tl reveal" data-timeline>
+      <div class="tl-rail">
+        <div class="tl-tabs" role="tablist" aria-label="Company milestones">
+        <button type="button" role="tab" class="tl-tab" id="tl-tab-1992" aria-controls="tl-1992" aria-selected="true" tabindex="0">1992</button>
+        <button type="button" role="tab" class="tl-tab" id="tl-tab-2002" aria-controls="tl-2002" aria-selected="false" tabindex="-1">2002</button>
+        <button type="button" role="tab" class="tl-tab" id="tl-tab-2003" aria-controls="tl-2003" aria-selected="false" tabindex="-1">2003</button>
+        <button type="button" role="tab" class="tl-tab" id="tl-tab-2012" aria-controls="tl-2012" aria-selected="false" tabindex="-1">2012</button>
+        <button type="button" role="tab" class="tl-tab" id="tl-tab-2018" aria-controls="tl-2018" aria-selected="false" tabindex="-1">2018</button>
+        <button type="button" role="tab" class="tl-tab" id="tl-tab-2027" aria-controls="tl-2027" aria-selected="false" tabindex="-1">2027</button>
+        </div>
+        <span class="tl-marker" aria-hidden="true"></span>
       </div>
-      <div class="timeline-item">
-        <div class="year">Year</div>
-        <h4>First quality certification</h4>
-        <p>Pending confirmation with the client.</p>
+      <div class="tl-cards">
+      <article class="tl-card is-active" id="tl-1992" role="tabpanel" aria-labelledby="tl-tab-1992">
+        <figure class="tl-media">
+          <img src="../img/timeline/hito-1992.webp" alt="Aerial view of the first Rocheltex warehouse surrounded by fields, with bales of textile material in the yard" width="1200" height="900" loading="lazy">
+          <span class="tl-badge" aria-hidden="true">1992</span>
+        </figure>
+        <div class="tl-copy">
+          <div class="tl-year">1992</div>
+          <h3>Rocheltex, S.L. is founded</h3>
+          <p>José Sanz and Consuelo Martínez found ROCHELTEX, S.L. with a clear, pioneering vision: to give industrial by-products a second life. We begin our activity focused on recovering non-hazardous textile waste and manufacturing regenerated textile fibres and wadding, laying the foundations of a sustainable and efficient model.</p>
+        </div>
+      </article>
+      <article class="tl-card" id="tl-2002" role="tabpanel" aria-labelledby="tl-tab-2002">
+        <figure class="tl-media">
+          <img src="../img/timeline/hito-2002.webp" alt="Aerial view of the expanded Rocheltex facilities, with the new warehouses and trucks in the yard" width="1200" height="900" loading="lazy">
+          <span class="tl-badge" aria-hidden="true">2002</span>
+        </figure>
+        <div class="tl-copy">
+          <div class="tl-year">2002</div>
+          <h3>First major expansion of our facilities</h3>
+          <p>Sustained growth and the trust of the market drive us to take our first major structural step. We expand our industrial floor space with new warehouses in Aielo de Malferit, significantly increasing our storage, sorting and production capacity.</p>
+        </div>
+      </article>
+      <article class="tl-card" id="tl-2003" role="tabpanel" aria-labelledby="tl-tab-2003">
+        <figure class="tl-media">
+          <img src="../img/timeline/hito-2003.webp" alt="The letters ISO modelled in regenerated textile fibre" width="1200" height="900" loading="lazy">
+          <span class="tl-badge" aria-hidden="true">2003</span>
+          <figcaption class="tl-note">Illustrative image</figcaption>
+        </figure>
+        <div class="tl-copy">
+          <div class="tl-year">2003</div>
+          <h3>Pioneers in certified quality</h3>
+          <p>We set a milestone in our industry by becoming the first company in the sector nationwide to obtain a quality certification. This achievement reaffirms our commitment to process standardisation, traceability and operational excellence.</p>
+        </div>
+      </article>
+      <article class="tl-card" id="tl-2012" role="tabpanel" aria-labelledby="tl-tab-2012">
+        <figure class="tl-media">
+          <img src="../img/timeline/hito-2012.webp" alt="Regenerated textile fibre coming out of a production machine" width="1200" height="900" loading="lazy">
+          <span class="tl-badge" aria-hidden="true">2012</span>
+        </figure>
+        <div class="tl-copy">
+          <div class="tl-year">2012</div>
+          <h3>Entering the automotive sector</h3>
+          <p>We take a strategic step into one of the most demanding markets in the world: the automotive industry. We adapt our technology and process control to work to the highest technical standards required by leading manufacturers and Tier 1 suppliers.</p>
+        </div>
+      </article>
+      <article class="tl-card" id="tl-2018" role="tabpanel" aria-labelledby="tl-tab-2018">
+        <figure class="tl-media">
+          <img src="../img/timeline/hito-2018.webp" alt="Stacked containers, with a red one standing out" width="1200" height="900" loading="lazy">
+          <span class="tl-badge" aria-hidden="true">2018</span>
+          <figcaption class="tl-note">Illustrative image</figcaption>
+        </figure>
+        <div class="tl-copy">
+          <div class="tl-year">2018</div>
+          <h3>International consolidation</h3>
+          <p>We cross borders and consolidate our presence in the global market. We begin exporting our regenerated fibres on a regular basis, working closely with world leaders in sectors such as automotive, insulation and technical apparel.</p>
+        </div>
+      </article>
+      <article class="tl-card" id="tl-2027" role="tabpanel" aria-labelledby="tl-tab-2027">
+        <figure class="tl-media">
+          <img src="../img/timeline/hito-2027.webp" alt="Scale model of the Rocheltex facilities on blueprints, with possible expansion areas drawn in line work" width="1088" height="816" loading="lazy">
+          <span class="tl-badge" aria-hidden="true">2027</span>
+          <figcaption class="tl-note">Concept view</figcaption>
+        </figure>
+        <div class="tl-copy">
+          <div class="tl-year">2027</div>
+          <h3>New infrastructure and a vision for the future</h3>
+          <p>We keep growing with an eye on tomorrow. We are launching a new expansion of our production and logistics infrastructure, equipped with state-of-the-art technology, to continue guaranteeing the highest response capacity and the best service to our customers.</p>
+        </div>
+      </article>
       </div>
-      <div class="timeline-item">
-        <div class="year">Year</div>
-        <h4>Expansion / second factory</h4>
-        <p>Pending confirmation with the client.</p>
-      </div>
-      <div class="timeline-item">
-        <div class="year">Year</div>
-        <h4>Entry into the automotive sector</h4>
-        <p>Pending confirmation with the client.</p>
-      </div>
-      <div class="timeline-item">
-        <div class="year">Year</div>
-        <h4>Recent milestone</h4>
-        <p>Pending confirmation with the client.</p>
+      <div class="tl-controls">
+        <button type="button" class="tl-arrow" data-dir="-1" aria-label="Previous milestone" disabled>&#8592;</button>
+        <button type="button" class="tl-arrow" data-dir="1" aria-label="Next milestone">&#8594;</button>
       </div>
     </div>
   </div>
@@ -535,6 +613,39 @@
   document.querySelectorAll('.mobile-nav a').forEach(a=> a.addEventListener('click', ()=> mobileNav.classList.remove('open')));
 </script>
 
+<script>
+  document.querySelectorAll('[data-timeline]').forEach(tl=>{
+    const tabs=[...tl.querySelectorAll('.tl-tab')], cards=[...tl.querySelectorAll('.tl-card')];
+    const arrows=[...tl.querySelectorAll('.tl-arrow')], marker=tl.querySelector('.tl-marker');
+    let current=0;
+    const show=n=>{
+      current=Math.max(0,Math.min(tabs.length-1,n));
+      tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===current);t.tabIndex=i===current?0:-1;});
+      cards.forEach((c,i)=>c.classList.toggle('is-active',i===current));
+      marker.style.setProperty('--i',current);
+      arrows[0].disabled=current===0;
+      arrows[1].disabled=current===tabs.length-1;
+    };
+    tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+    arrows.forEach(b=>b.addEventListener('click',()=>show(current+Number(b.dataset.dir))));
+    tl.querySelector('.tl-tabs').addEventListener('keydown',e=>{
+      const next={ArrowRight:current+1,ArrowLeft:current-1,Home:0,End:tabs.length-1}[e.key];
+      if(next===undefined) return;
+      e.preventDefault(); show(next); tabs[current].focus();
+    });
+    const area=tl.querySelector('.tl-cards');
+    let x0=null,y0=null;
+    area.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+    area.addEventListener('touchend',e=>{
+      if(x0===null) return;
+      const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) show(current+(dx<0?1:-1));
+      x0=null;
+    },{passive:true});
+    tl.classList.add('is-ready');
+    show(0);
+  });
+</script>
 <script src="../assets/consent.js" data-policy="cookie-policy.html"></script>
 </body>
 </html>
